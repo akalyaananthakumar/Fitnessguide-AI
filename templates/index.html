@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="FitnessGuide AI - AI-powered fitness and healthy lifestyle guidance">
+
+    <title>FitnessGuide AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <!-- ============================= -->
+    <!-- Main Application -->
+    <!-- ============================= -->
+
+    <div class="app-container">
+
+
+        <!-- ============================= -->
+        <!-- Sidebar -->
+        <!-- ============================= -->
+
+        <aside class="sidebar">
+
+
+            <!-- Brand -->
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    💪
+                </div>
+
+                <div>
+
+                    <h1>
+                        FitnessGuide AI
+                    </h1>
+
+                    <p>
+                        Your Fitness Assistant
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- New Chat -->
+
+            <div class="sidebar-section">
+
+                <button
+                    id="newChatBtn"
+                    class="new-chat-btn"
+                    type="button">
+
+                    <span>＋</span>
+
+                    New Chat
+
+                </button>
+
+            </div>
+
+
+            <!-- Quick Topics -->
+
+            <div class="sidebar-section">
+
+                <h3>
+                    Quick Topics
+                </h3>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="Give me a simple beginner workout plan">
+
+                    🏋️ Beginner Workout
+
+                </button>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="What are some healthy foods for daily eating?">
+
+                    🥗 Healthy Food
+
+                </button>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="How can I improve my sleep naturally?">
+
+                    😴 Better Sleep
+
+                </button>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="How much water should I drink daily?">
+
+                    💧 Hydration
+
+                </button>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="Give me some simple exercises for beginners">
+
+                    🚶 Daily Exercise
+
+                </button>
+
+
+                <button
+                    class="topic-btn"
+                    type="button"
+                    data-question="How can I build healthy fitness habits?">
+
+                    🌱 Healthy Habits
+
+                </button>
+
+            </div>
+
+
+            <!-- Sidebar Bottom -->
+
+            <div class="sidebar-bottom">
+
+                <div class="ai-status">
+
+                    <span class="status-dot"></span>
+
+                    <div>
+
+                        <strong>
+                            AI Online
+                        </strong>
+
+                        <small>
+                            Gemini powered
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </aside>
+
+
+        <!-- ============================= -->
+        <!-- Chat Area -->
+        <!-- ============================= -->
+
+        <main class="chat-container">
+
+
+            <!-- Header -->
+
+            <header class="chat-header">
+
+                <div class="header-info">
+
+                    <div class="header-avatar">
+                        💪
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            FitnessGuide AI
+                        </h2>
+
+                        <p>
+                            Your fitness & healthy lifestyle guide
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-badge">
+                    Gemini AI
+                </div>
+
+            </header>
+
+
+            <!-- ============================= -->
+            <!-- Chat Messages -->
+            <!-- ============================= -->
+
+            <section
+                id="chatMessages"
+                class="chat-messages">
+
+
+                <!-- Welcome Screen -->
+
+                <div
+                    class="welcome-screen"
+                    id="welcomeScreen">
+
+
+                    <div class="welcome-icon">
+                        💪
+                    </div>
+
+
+                    <h2>
+                        Welcome to FitnessGuide AI
+                    </h2>
+
+
+                    <p>
+                        Ask me about fitness, exercise,
+                        nutrition, recovery and healthy living.
+                    </p>
+
+
+                    <!-- Suggestions -->
+
+                    <div class="suggestion-grid">
+
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-question="Create a simple 20 minute beginner workout">
+
+                            <span>
+                                🏃
+                            </span>
+
+                            <strong>
+                                Beginner Workout
+                            </strong>
+
+                            <small>
+                                Simple exercises to get started
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-question="Suggest some healthy daily meal ideas">
+
+                            <span>
+                                🥗
+                            </span>
+
+                            <strong>
+                                Healthy Meals
+                            </strong>
+
+                            <small>
+                                Simple healthy food ideas
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-question="How can I gain strength at home?">
+
+                            <span>
+                                💪
+                            </span>
+
+                            <strong>
+                                Build Strength
+                            </strong>
+
+                            <small>
+                                Strength training guidance
+                            </small>
+
+                        </button>
+
+
+                        <button
+                            class="suggestion-card"
+                            type="button"
+                            data-question="Give me tips to improve my sleep">
+
+                            <span>
+                                😴
+                            </span>
+
+                            <strong>
+                                Better Sleep
+                            </strong>
+
+                            <small>
+                                Healthy sleep habits
+                            </small>
+
+                        </button>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ============================= -->
+            <!-- Typing Indicator -->
+            <!-- ============================= -->
+
+            <div
+                id="typingIndicator"
+                class="typing-indicator hidden">
+
+
+                <div class="message-avatar">
+                    🤖
+                </div>
+
+
+                <div class="typing-bubble">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+
+            <!-- ============================= -->
+            <!-- Input Area -->
+            <!-- ============================= -->
+
+            <footer class="input-area">
+
+                <form id="chatForm">
+
+
+                    <div class="input-wrapper">
+
+
+                        <textarea
+                            id="messageInput"
+                            placeholder="Ask about fitness, workouts, nutrition..."
+                            rows="1"
+                            autocomplete="off"
+                            maxlength="4000"></textarea>
+
+
+                        <button
+                            type="submit"
+                            id="sendBtn"
+                            aria-label="Send message">
+
+                            ➤
+
+                        </button>
+
+
+                    </div>
+
+
+                    <div class="input-footer">
+
+                        <span>
+                            💡 Ask about fitness and healthy living
+                        </span>
+
+                        <span>
+                            FitnessGuide AI
+                        </span>
+
+                    </div>
+
+
+                </form>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- ============================= -->
+    <!-- JavaScript -->
+    <!-- ============================= -->
+
+    <script
+        type="module"
+        src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+
+</body>
+
+</html>
